@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Website for students to upload and organize PDF notes by class and subject with a colourful, attractive UI (including support for Class 11).",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Playful colourful school-themed header illustration with books, paper, and stationery (notes-hero.dim_1600x600.png)\n- Seamless colourful doodle-style background pattern (notes-pattern.dim_1024x1024.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-colourful-student-friendly-notes-portal-ui-with-a-cohesive-visual-theme-colors-typography-layout-applied-consistently-across-pages-and-components",
+      "title": "Create a colourful, student-friendly notes portal UI with a cohesive visual theme (colors, typography, layout) applied consistently across pages and components.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-class-management-so-users-can-create-and-view-multiple-classes-and-the-ui-must-include-class-11-as-an-available-class-option-by-default",
+      "title": "Implement class management so users can create and view multiple classes, and the UI must include Class 11 as an available class option by default.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-subject-management-within-each-class-so-users-can-create-and-view-subjects-for-a-selected-class",
+      "title": "Implement subject management within each class so users can create and view subjects for a selected class.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-pdf-only-note-upload-and-storage-users-must-be-able-to-upload-a-pdf-file-as-a-note-and-associate-it-to-a-specific-class-and-subject-no-text-note-entry",
+      "title": "Implement PDF-only note upload and storage: users must be able to upload a PDF file as a note and associate it to a specific class and subject (no text-note entry).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-a-student-facing-browsing-experience-to-find-notes-by-class-and-subject-and-allow-opening-downloading-the-stored-pdf-notes-from-the-website",
+      "title": "Provide a student-facing browsing experience to find notes by class and subject, and allow opening/downloading the stored PDF notes from the website.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-basic-governance-ux-for-content-creation-create-class-add-subject-upload-note-with-clear-forms-success-error-messages-and-loading-states",
+      "title": "Add basic governance UX for content creation (create class, add subject, upload note) with clear forms, success/error messages, and loading states.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-custom-static-visuals-that-reinforce-the-colourful-student-theme-and-render-them-from-static-assets-not-fetched-from-the-backend",
+      "title": "Generate and include custom static visuals that reinforce the colourful student theme, and render them from static assets (not fetched from the backend).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Colourful, student-friendly and attractive website UI for notes portal",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Create/manage classes (must include option for Class 11)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Within each class, create/manage subjects",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Upload notes as PDF files (PDF-only, not text-based notes) and associate them to class + subject",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Student notes portal: organize and upload PDF notes by class and subject (include Class 11)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,15 @@
+{
+  "frontend/src/index.css": "Global styles with vibrant OKLCH color system (purple, orange, cyan, pink) for student-friendly theme, custom fonts (Poppins, Inter), and design tokens for light/dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending theme with colorful palette, custom shadows (glow effects), animations, and Poppins/Inter font families.",
+  "frontend/src/App.tsx": "Root application component that ensures Class 11 exists on mount, wraps layout with ThemeProvider, and renders class/subject/upload panels plus notes list with toast notifications.",
+  "frontend/src/components/AppLayout.tsx": "Shared layout component with colorful gradient header, hero image, background pattern, and footer with caffeine.ai attribution.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations (classes, subjects, notes) with proper cache invalidation.",
+  "frontend/src/features/classes/ensureDefaultClasses.ts": "Bootstrap helper that automatically creates Class 11 if it doesn't exist in the backend.",
+  "frontend/src/features/classes/ClassManagementPanel.tsx": "Card component for creating and selecting classes with colorful badges and form validation.",
+  "frontend/src/features/subjects/SubjectManagementPanel.tsx": "Card component for adding and selecting subjects within the selected class with disabled state when no class is selected.",
+  "frontend/src/features/notes/UploadNoteForm.tsx": "PDF upload form with file validation, progress tracking via ExternalBlob, and status indicators for selected class/subject.",
+  "frontend/src/features/notes/NotesList.tsx": "Grid display of uploaded notes with open/download actions using ExternalBlob.getDirectURL() for streaming and caching.",
+  "frontend/src/features/notes/EmptyState.tsx": "Reusable empty state component with icon and descriptive messaging for when no notes exist.",
+  "frontend/src/components/Feedback/useNotify.ts": "Toast notification helper hook using sonner for standardized success/error/info messages.",
+  "frontend/src/lib/store.ts": "Zustand store managing selected class and subject state with automatic subject reset when class changes."
+}

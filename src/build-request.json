@@ -1,0 +1,153 @@
+{
+  "kind": "build_request",
+  "title": "Student notes portal: organize and upload PDF notes by class and subject (include Class 11)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a colourful, student-friendly notes portal UI with a cohesive visual theme (colors, typography, layout) applied consistently across pages and components.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "the website should be colourful and attractive to the students"
+        ]
+      },
+      "acceptanceCriteria": [
+        "App uses a consistent, colourful theme (not default template styling) across all pages.",
+        "Key screens (browse notes, manage classes/subjects, upload note) look coherent and student-friendly.",
+        "All user-facing UI text is in English."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement class management so users can create and view multiple classes, and the UI must include Class 11 as an available class option by default.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "options to create notes for different classes",
+          "I must need the option for class 11th"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can view a list of classes.",
+        "Users can create a new class.",
+        "Class 11 is present/available by default without requiring the user to create it first.",
+        "Classes persist across page reloads."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement subject management within each class so users can create and view subjects for a selected class.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "in each class I can add different subjects"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When a class is selected, users can view that class’s subjects.",
+        "Users can add a subject to a specific class.",
+        "Subjects persist across page reloads and remain associated to the correct class."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement PDF-only note upload and storage: users must be able to upload a PDF file as a note and associate it to a specific class and subject (no text-note entry).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "the notes are pdf files",
+          "there must be the option to upload the notes as pdf"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Upload form requires selecting a class and subject and choosing a file.",
+        "Only PDF files are accepted (client-side validation + backend validation).",
+        "No UI is provided to paste/type note text as the primary note content.",
+        "Uploaded PDFs persist and remain linked to the chosen class+subject."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Provide a student-facing browsing experience to find notes by class and subject, and allow opening/downloading the stored PDF notes from the website.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "website to upload notes for the students"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can navigate: Classes > Subjects > Notes.",
+        "Each note entry shows at least filename and upload time (or similar basic metadata).",
+        "Users can open the PDF in-browser or download it.",
+        "If no notes exist for a subject, the UI displays a clear empty state in English."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add basic governance UX for content creation (create class, add subject, upload note) with clear forms, success/error messages, and loading states.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All create/upload actions display loading states while saving.",
+        "Success and error states are shown in English and are understandable.",
+        "Forms prevent submission when required fields are missing (class, subject, PDF file)."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Generate and include custom static visuals that reinforce the colourful student theme, and render them from static assets (not fetched from the backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "colourful and attractive to the students"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images are placed under frontend/public/assets/generated and used in the UI (e.g., header/hero/background accents).",
+        "Images load correctly in production build without backend involvement."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (all backend logic in backend/main.mo).",
+    "Do not edit files under frontend/src/components/ui or any immutable paths listed in SYSTEM_CONTEXT; compose those components instead.",
+    "Store and serve PDFs from the Internet Computer canister (no external storage services).",
+    "Use English for all user-facing text."
+  ],
+  "nonGoals": [
+    "Extracting text from PDFs or converting PDFs into editable text notes.",
+    "Real-time collaboration, chat, comments, or notifications.",
+    "Third-party authentication providers (only Internet Identity if authentication is later added).",
+    "Integrations with external databases or cloud file storage."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Playful colourful school-themed header illustration with books, paper, and stationery (notes-hero.dim_1600x600.png)",
+      "Seamless colourful doodle-style background pattern (notes-pattern.dim_1024x1024.png)"
+    ],
+    "edits": []
+  }
+}

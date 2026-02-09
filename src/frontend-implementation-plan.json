@@ -1,0 +1,221 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Student Notes Portal (Classes > Subjects > PDF Notes) — Frontend",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Apply a cohesive colourful, student-friendly visual theme across the portal UI.",
+      "acceptanceCriteria": [
+        "App uses a consistent, colourful theme (not default template styling) across all pages.",
+        "Key screens (browse notes, manage classes/subjects, upload note) look coherent and student-friendly.",
+        "All user-facing UI text is in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styling entry with colourful theme tokens (CSS variables), typography defaults, and layout primitives used across the app; ensure all user-facing text styling remains readable and consistent."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extensions (colors/radius/shadows) to support a student-friendly colourful palette aligned with CSS variables used in frontend/src/index.css."
+        },
+        {
+          "path": "frontend/src/components/AppLayout.tsx",
+          "operation": "create",
+          "description": "Add a shared layout (header + main container) that applies the consistent theme, spacing, and navigation across all screens; compose existing shadcn-ui components (do not edit frontend/src/components/ui). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the root application component that uses the shared AppLayout and renders the required screens with a cohesive look; compose shadcn-ui components for structure. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Provide class management UI (view + create) and ensure Class 11 is available by default.",
+      "acceptanceCriteria": [
+        "Users can view a list of classes.",
+        "Users can create a new class.",
+        "Class 11 is present/available by default without requiring the user to create it first.",
+        "Classes persist across page reloads."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/classes/useClasses.ts",
+          "operation": "create",
+          "description": "Add React Query hooks to load classes and create a new class using the typed backend interface (getAllSchoolClasses, createSchoolClass), including cache invalidation."
+        },
+        {
+          "path": "frontend/src/features/classes/ensureDefaultClasses.ts",
+          "operation": "create",
+          "description": "Add a small bootstrap helper that, on app start, checks the loaded class list and creates 'Class 11' if missing to guarantee the default option is present."
+        },
+        {
+          "path": "frontend/src/features/classes/ClassManagementPanel.tsx",
+          "operation": "create",
+          "description": "Create a class list + 'Create class' form UI with validation, loading states, and English success/error messaging; compose shadcn-ui components (e.g., Card, Button, Input). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the class management panel into the main screen flow and trigger the default class bootstrap (ensure 'Class 11' exists) during initial load."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Provide subject management UI scoped to the selected class (view + create subjects).",
+      "acceptanceCriteria": [
+        "When a class is selected, users can view that class’s subjects.",
+        "Users can add a subject to a specific class.",
+        "Subjects persist across page reloads and remain associated to the correct class."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/subjects/useSubjects.ts",
+          "operation": "create",
+          "description": "Add React Query hooks to load subjects for a selected class and add a subject using the typed backend interface (getSubjectsForSchoolClass, addSubject), including cache invalidation per class."
+        },
+        {
+          "path": "frontend/src/features/subjects/SubjectManagementPanel.tsx",
+          "operation": "create",
+          "description": "Create a subjects list + 'Add subject' form that is disabled until a class is selected; include required-field validation, loading state, and English success/error messaging; compose shadcn-ui components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire subject management into the Classes > Subjects navigation flow so a selected class drives the subject panel contents."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement PDF-only note upload UI that associates an uploaded PDF with a class and subject.",
+      "acceptanceCriteria": [
+        "Upload form requires selecting a class and subject and choosing a file.",
+        "Only PDF files are accepted (client-side validation + backend validation).",
+        "No UI is provided to paste/type note text as the primary note content.",
+        "Uploaded PDFs persist and remain linked to the chosen class+subject."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/notes/useNotesUpload.ts",
+          "operation": "create",
+          "description": "Add an upload hook that validates PDF-only client-side, creates an ExternalBlob from the selected file bytes, and calls the backend addNote capability; include progress tracking via blob-storage ExternalBlob.withUploadProgress. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/notes/UploadNoteForm.tsx",
+          "operation": "create",
+          "description": "Create an upload form that requires class + subject selection and a file picker restricted to PDFs; show progress/loading, success/error messages in English, and prevent submission when required fields are missing; compose shadcn-ui components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the upload form into the primary UI (no text-note entry UI anywhere) and ensure selected class/subject context is passed into the upload form."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Provide browsing UI to navigate Classes > Subjects > Notes and open/download PDFs.",
+      "acceptanceCriteria": [
+        "Users can navigate: Classes > Subjects > Notes.",
+        "Each note entry shows at least filename and upload time (or similar basic metadata).",
+        "Users can open the PDF in-browser or download it.",
+        "If no notes exist for a subject, the UI displays a clear empty state in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/notes/useNotes.ts",
+          "operation": "create",
+          "description": "Add React Query hooks to fetch notes for a selected class+subject (getLatestNotes) and to obtain a note blob when needed (getNoteBlob) using the typed backend interface."
+        },
+        {
+          "path": "frontend/src/features/notes/NotesList.tsx",
+          "operation": "create",
+          "description": "Create a notes list view that renders filename + formatted upload time and includes actions to open/download using ExternalBlob.getDirectURL (prefer direct URL for streaming/caching via blob-storage). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/notes/EmptyState.tsx",
+          "operation": "create",
+          "description": "Add a reusable empty state component used when a subject has no notes, with clear English messaging and themed visuals; compose shadcn-ui components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the full navigation flow (Classes > Subjects > Notes) so selecting a class filters subjects and selecting a subject loads its notes list."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add governance UX: clear forms with validation, loading states, and English success/error feedback for create/add/upload flows.",
+      "acceptanceCriteria": [
+        "All create/upload actions display loading states while saving.",
+        "Success and error states are shown in English and are understandable.",
+        "Forms prevent submission when required fields are missing (class, subject, PDF file)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Feedback/ToastHost.tsx",
+          "operation": "create",
+          "description": "Add an app-level feedback/toast host for success/error notifications; compose shadcn-ui toast primitives (without modifying frontend/src/components/ui). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Feedback/useNotify.ts",
+          "operation": "create",
+          "description": "Create a small notification helper hook to standardize English success/error messaging across class creation, subject creation, and PDF upload."
+        },
+        {
+          "path": "frontend/src/features/classes/ClassManagementPanel.tsx",
+          "operation": "modify",
+          "description": "Add required-field validation, disable submit while saving, and show standardized success/error messages via the shared notifier."
+        },
+        {
+          "path": "frontend/src/features/subjects/SubjectManagementPanel.tsx",
+          "operation": "modify",
+          "description": "Add required-field validation, disable submit while saving, and show standardized success/error messages via the shared notifier."
+        },
+        {
+          "path": "frontend/src/features/notes/UploadNoteForm.tsx",
+          "operation": "modify",
+          "description": "Add required-field validation (class, subject, PDF file), show upload progress/loading, and display standardized English success/error messages via the shared notifier."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Mount the ToastHost at the app root so all actions can display consistent feedback."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Include generated static visuals (hero + background pattern) from frontend static assets and render them in the UI.",
+      "acceptanceCriteria": [
+        "Generated images are placed under frontend/public/assets/generated and used in the UI (e.g., header/hero/background accents).",
+        "Images load correctly in production build without backend involvement."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/notes-hero.dim_1600x600.png",
+          "operation": "create",
+          "description": "Add the generated playful colourful school-themed header illustration as a static asset at the exact required path."
+        },
+        {
+          "path": "frontend/public/assets/generated/notes-pattern.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated seamless colourful doodle-style background pattern as a static asset at the exact required path."
+        },
+        {
+          "path": "frontend/src/components/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Render frontend/public/assets/generated/notes-hero.dim_1600x600.png in the header/hero area and apply frontend/public/assets/generated/notes-pattern.dim_1024x1024.png as a decorative background accent using static asset references (not fetched from backend)."
+        }
+      ]
+    }
+  ]
+}

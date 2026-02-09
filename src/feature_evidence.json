@@ -1,0 +1,151 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-colourful-student-friendly-notes-portal-ui-with-a-cohesive-visual-theme-colors-typography-layout-applied-consistently-across-pages-and-components",
+      "featureTitle": "Create a colourful, student-friendly notes portal UI with a cohesive visual theme (colors, typography, layout) applied consistently across pages and components.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-class-management-so-users-can-create-and-view-multiple-classes-and-the-ui-must-include-class-11-as-an-available-class-option-by-default",
+      "featureTitle": "Implement class management so users can create and view multiple classes, and the UI must include Class 11 as an available class option by default.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/classes/ClassManagementPanel.tsx",
+        "frontend/src/features/classes/ensureDefaultClasses.ts"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-subject-management-within-each-class-so-users-can-create-and-view-subjects-for-a-selected-class",
+      "featureTitle": "Implement subject management within each class so users can create and view subjects for a selected class.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/subjects/SubjectManagementPanel.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-pdf-only-note-upload-and-storage-users-must-be-able-to-upload-a-pdf-file-as-a-note-and-associate-it-to-a-specific-class-and-subject-no-text-note-entry",
+      "featureTitle": "Implement PDF-only note upload and storage: users must be able to upload a PDF file as a note and associate it to a specific class and subject (no text-note entry).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/notes/UploadNoteForm.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-provide-a-student-facing-browsing-experience-to-find-notes-by-class-and-subject-and-allow-opening-downloading-the-stored-pdf-notes-from-the-website",
+      "featureTitle": "Provide a student-facing browsing experience to find notes by class and subject, and allow opening/downloading the stored PDF notes from the website.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/notes/EmptyState.tsx",
+        "frontend/src/features/notes/NotesList.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-basic-governance-ux-for-content-creation-create-class-add-subject-upload-note-with-clear-forms-success-error-messages-and-loading-states",
+      "featureTitle": "Add basic governance UX for content creation (create class, add subject, upload note) with clear forms, success/error messages, and loading states.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Feedback/useNotify.ts",
+        "frontend/src/features/classes/ClassManagementPanel.tsx",
+        "frontend/src/features/notes/UploadNoteForm.tsx",
+        "frontend/src/features/subjects/SubjectManagementPanel.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-include-custom-static-visuals-that-reinforce-the-colourful-student-theme-and-render-them-from-static-assets-not-fetched-from-the-backend",
+      "featureTitle": "Generate and include custom static visuals that reinforce the colourful student theme, and render them from static assets (not fetched from the backend).",
+      "files": [
+        "frontend/src/components/AppLayout.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

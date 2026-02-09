@@ -1,0 +1,85 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-09T16:23:06.907Z",
+  "summary": "The diff implements most of the requested notes portal UI and core flows (class/subject panels, PDF upload UI with client-side PDF validation, notes browsing UI with empty states, and a colorful theme with generated-asset references). However, backend-side PDF validation and correct note storage/retrieval by class+subject appear incomplete, and the required generated static images are not evidenced as added. Additionally, Internet Identity/auth plumbing was added though authentication was explicitly a non-goal for this build.",
+  "missing_requirements": [
+    {
+      "id": "REQ-4",
+      "requirement": "Backend validation must enforce PDF-only uploads (in addition to client-side validation).",
+      "reason": "The frontend validates MIME type (`application/pdf`), but the backend `addNote` accepts any `Storage.ExternalBlob` without checking content type or otherwise validating it is a PDF.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/features/notes/UploadNoteForm.tsx"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Uploaded PDFs must remain linked to the chosen class+subject in a way that supports later retrieval.",
+      "reason": "`addNote` stores the note in `notesBySchoolClass` using `subjectName` as the key (overwriting per subject), while `getNoteBlob` attempts to retrieve by `noteId` (key mismatch). `getLatestNotes` filters notes by `note.id.contains(subjectName)`, which is a brittle linkage and not an explicit subject->notes mapping.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Users can navigate Classes > Subjects > Notes and open/download the stored PDF notes reliably.",
+      "reason": "Because backend note storage/retrieval appears inconsistent (subjectName used as map key but retrieval by noteId; only one note per subject key), the browsing/opening/downloading experience may not reliably show multiple notes per subject or fetch a specific note blob by ID.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/features/notes/NotesList.tsx"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Generated images are placed under frontend/public/assets/generated (notes-hero.dim_1600x600.png and notes-pattern.dim_1024x1024.png) and used in the UI.",
+      "reason": "UI references these assets, but the diff summary does not show the required image files being added under `frontend/public/assets/generated`. Two added files were omitted due to limits, but their paths/names are not provided, so presence cannot be confirmed from available evidence.",
+      "evidence": [
+        "frontend/src/components/AppLayout.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity authentication provider/hooks and actor creation logic based on identity.",
+      "reason": "Authentication was listed as a non-goal (“only Internet Identity if authentication is later added”), but the diff adds an Internet Identity provider and identity-aware actor creation.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/main.tsx"
+      ]
+    },
+    {
+      "description": "Footer attribution/link to caffeine.ai with UTM parameters.",
+      "reason": "Not requested in any requirement; added as additional UI content.",
+      "evidence": [
+        "frontend/src/components/AppLayout.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.76,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AppLayout.tsx",
+    "frontend/src/components/Feedback/useNotify.ts",
+    "frontend/src/features/classes/ClassManagementPanel.tsx",
+    "frontend/src/features/classes/ensureDefaultClasses.ts",
+    "frontend/src/features/notes/EmptyState.tsx",
+    "frontend/src/features/notes/NotesList.tsx",
+    "frontend/src/features/notes/UploadNoteForm.tsx",
+    "frontend/src/features/subjects/SubjectManagementPanel.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/store.ts",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}
